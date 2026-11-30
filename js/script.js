@@ -21,10 +21,11 @@ let getComputerChoice=()=>
 }
 
 //console.log(getComputerChoice());
-
+alert("Warning!\nYou are about to play 5 rounds of\nrock, paper, scissors \nwith the computer\n\nRules\nRock beats paper\nPaper beats rock\nScissors beats paper");
 let getHumanChoice=()=>
 {
-	return (prompt("rock, paper or scissors?"));
+	rounds++;
+	return (prompt("Round "+rounds+"\nrock, paper or scissors?"));
 }
 //console.log(getHumanChoice());
 
@@ -34,57 +35,57 @@ async function playRound(humanChoice,computerChoice)
 	{
 		case "rock" :
 		{
-			rounds++;
+			//rounds++;
 			if(computerChoice==="paper")
 			{
-				alert("Round "+rounds+"\nYou lose, computer chose paper");
+				alert("You lose, computer chose paper");
 				computerScore++;
 			}
 			if(computerChoice==="rock")
 			{
-				alert("Round "+rounds+"\nIts a draw, computer chose rock.")
+				alert("Its a draw, computer chose rock.")
 			}
 			if(computerChoice==="scissors")
 			{
-				alert("Round "+rounds+"\nYou win, computer chose scissors")
+				alert("You win, computer chose scissors")
 				humanScore++;
 			}
 		}
 		break;
 		case "scissors" :
 		{
-			rounds++;
+			//rounds++;
 			if(computerChoice==="paper")
 			{
-				alert("Round "+rounds+"\nYou win, computer chose paper");
+				alert("You win, computer chose paper");
 				humanScore++;
 			}
 			if(computerChoice==="scissors")
 			{
-				alert("Round "+rounds+"\nIts a draw, computer chose scissors.")
+				alert("Its a draw, computer chose scissors.")
 			}
 			if(computerChoice==="rock")
 			{
-				alert("Round "+rounds+"\nYou lose, computer chose rock")
+				alert("You lose, computer chose rock")
 				computerScore++;
 			}
 		}
 		break;	
 		case "paper" :
 		{
-			rounds++;
+			//rounds++;
 			if(computerChoice==="paper")
 			{
-				alert("Round "+rounds+"\nIts a draw, computer chose paper");
+				alert("Its a draw, computer chose paper");
 			}
 			if(computerChoice==="rock")
 			{
-				alert("Round "+rounds+"\nYou win, computer chose rock.")
+				alert("You win, computer chose rock.")
 				humanScore++;
 			}
 			if(computerChoice==="scissors")
 			{
-				alert("Round "+rounds+"\nYou lose, computer chose scissors")
+				alert("You lose, computer chose scissors")
 				computerScore++;
 			}
 		}
@@ -94,13 +95,25 @@ async function playRound(humanChoice,computerChoice)
 }
 async function playGame()
 {
-	playRound(getHumanChoice(),getComputerChoice());
 	let scores=new Array();
-	for(let i=0;i<4;i++)
+	for(let i=0;i<5;i++)
 	{
 		scores[i]=await playRound(getHumanChoice(),getComputerChoice());
 	}
-	console.log(scores);
+	if(scores[4][0]<scores[4][1])
+	{
+		alert("Congradulations\nYou are the winner!");
+	}
+	else if(scores[4][0]!=scores[4][1]) 
+	{
+		alert("Sorry\nComputer has won.");
+	}
+	else if(scores[4][0]===scores[4][1])
+	{
+		alert("Nobody wins\nIts a draw.")
+	}
+	
+
 }
 playGame();
 
