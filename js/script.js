@@ -1,6 +1,7 @@
 //console.log("Hello World");
 let computerScore=0;
 let humanScore=0;
+let rounds=0;
 let getComputerChoice=()=>
 {
 	let choice=Math.random()*3;
@@ -27,68 +28,79 @@ let getHumanChoice=()=>
 }
 //console.log(getHumanChoice());
 
-function playRound(humanChoice,computerChoice)
+async function playRound(humanChoice,computerChoice)
 {
 	switch (humanChoice)
 	{
 		case "rock" :
 		{
+			rounds++;
 			if(computerChoice==="paper")
 			{
-				console.log("You lose, computer chose paper");
+				alert("Round "+rounds+"\nYou lose, computer chose paper");
 				computerScore++;
 			}
 			if(computerChoice==="rock")
 			{
-				console.log("Its a draw, computer chose rock.")
+				alert("Round "+rounds+"\nIts a draw, computer chose rock.")
 			}
 			if(computerChoice==="scissors")
 			{
-				console.log("You win, computer chose scissors")
+				alert("Round "+rounds+"\nYou win, computer chose scissors")
 				humanScore++;
 			}
 		}
 		break;
 		case "scissors" :
 		{
+			rounds++;
 			if(computerChoice==="paper")
 			{
-				console.log("You win, computer chose paper");
+				alert("Round "+rounds+"\nYou win, computer chose paper");
 				humanScore++;
 			}
 			if(computerChoice==="scissors")
 			{
-				console.log("Its a draw, computer chose scissors.")
+				alert("Round "+rounds+"\nIts a draw, computer chose scissors.")
 			}
 			if(computerChoice==="rock")
 			{
-				console.log("You lose, computer chose rock")
+				alert("Round "+rounds+"\nYou lose, computer chose rock")
 				computerScore++;
 			}
 		}
 		break;	
 		case "paper" :
 		{
+			rounds++;
 			if(computerChoice==="paper")
 			{
-				console.log("Its a draw, computer chose paper");
+				alert("Round "+rounds+"\nIts a draw, computer chose paper");
 			}
 			if(computerChoice==="rock")
 			{
-				console.log("You win, computer chose rock.")
+				alert("Round "+rounds+"\nYou win, computer chose rock.")
 				humanScore++;
 			}
 			if(computerChoice==="scissors")
 			{
-				console.log("You lose, computer chose scissors")
+				alert("Round "+rounds+"\nYou lose, computer chose scissors")
 				computerScore++;
 			}
 		}
 	}
+	let scores=[computerScore,humanScore];
+	return scores;
 }
-function playGame()
+async function playGame()
 {
 	playRound(getHumanChoice(),getComputerChoice());
-			
+	let scores=new Array();
+	for(let i=0;i<4;i++)
+	{
+		scores[i]=await playRound(getHumanChoice(),getComputerChoice());
+	}
+	console.log(scores);
 }
+playGame();
 
