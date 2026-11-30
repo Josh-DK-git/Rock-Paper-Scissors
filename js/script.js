@@ -17,4 +17,5 @@ let getComputerChoice=()=>
 	}
 }
 
+
 console.log(getComputerChoice());
