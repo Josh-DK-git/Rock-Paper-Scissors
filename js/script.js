@@ -21,7 +21,7 @@ let getComputerChoice=()=>
 }
 
 //console.log(getComputerChoice());
-alert("Warning!\nYou are about to play 5 rounds of\nrock, paper, scissors \nwith the computer\n\nRules\nRock beats paper\nPaper beats rock\nScissors beats paper");
+//alert("Warning!\nYou are about to play 5 rounds of\nrock, paper, scissors \nwith the computer\n\nRules\nRock beats paper\nPaper beats rock\nScissors beats paper");
 let getHumanChoice=()=>
 {
 	rounds++;
@@ -115,5 +115,5 @@ async function playGame()
 	
 
 }
-playGame();
+//playGame();
 
