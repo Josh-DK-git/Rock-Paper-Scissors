@@ -45,7 +45,7 @@ h1 {
 
 }
 
-ul {
+.choices ul {
 	margin-top:20px;
 	display: flex;
 	padding:0;
@@ -57,7 +57,7 @@ ul {
 	height:50%;
 }
 
-li {
+.choices li {
    
 	padding:30px;	
 	background-color: rgba(200, 200, 200,0);
@@ -91,7 +91,6 @@ li {
 .rules
 {
 	display:flex;
-	border:1px solid black;
 	margin:0;
 	text-align:center;
 }
