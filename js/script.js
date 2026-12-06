@@ -8,6 +8,7 @@ let h1=document.querySelector("h1");
 let scoresDiv=document.querySelector(".scores");
 let computer=document.querySelector(".com");
 let comImg=document.getElementById("computerImg");
+let imgSwi=false;
 let getComputerChoice=()=>
 {
 	let choice=Math.random()*3;
@@ -51,7 +52,11 @@ async function playRound(humanChoice,computerChoice)
 				lives--;
 				computer.textContent="You lose, Computer chose PAPER";
 				comImg.src="./img/paper.png";
-				comImg.setAttribute("class","comImg");
+				if(imgSwi==false)
+				{
+					comImg.setAttribute("class","comImg");
+					imgSwi=true;
+				}
 				switch(lives)
 				{
 					case 4:
@@ -92,19 +97,25 @@ async function playRound(humanChoice,computerChoice)
 			{
 				//alert("Its a draw, computer chose rock.")
 				computer.textContent="Its a draw, Computer chose ROCK";
-				comImg.setAttribute("class","comImg");
+				if(imgSwi==false)
+				{
+					comImg.setAttribute("class","comImg");
+					imgSwi=true;
+				}
 				comImg.src="./img/rock.png";
 			}
 			if(computerChoice==="scissors")
 			{
-			//	alert("You win, computer chose scissors")
-				comImg.src="../img/scissors.png";
-				comImg.style="width:100px:height:100px;";
+			//	alert("You win, computer chose scissors")	
 				humanScore++;
 				if(lives<5)
 				lives++;
 				computer.textContent="You win, Computer chose SCISSORS ";
-				comImg.setAttribute("class","comImg");
+				if(imgSwi==false)
+				{
+					comImg.setAttribute("class","comImg");
+					imgSwi=true;
+				}
 				comImg.src="./img/scissors.png";
 				switch(lives)
 				{
@@ -150,7 +161,11 @@ async function playRound(humanChoice,computerChoice)
 			{
 			//	alert("You win, computer chose paper");
 				comImg.src="./img/paper.png";
-				comImg.setAttribute("class","comImg");
+				if(imgSwi==false)
+				{
+					comImg.setAttribute("class","comImg");
+					imgSwi=true;
+				}
 				if(lives<5)
 				lives++;
 				computer.textContent="You win, Computer chose PAPER";
@@ -193,7 +208,11 @@ async function playRound(humanChoice,computerChoice)
 			{
 			//	alert("Its a draw, computer chose scissors.")
 				comImg.src="./img/scissors.png";
-				comImg.setAttribute("class","comImg");
+				if(imgSwi==false)
+				{
+					comImg.setAttribute("class","comImg");
+					imgSwi=true;
+				}
 				computer.textContent="Its a draw, Computer chose SCISSORS";
 			}
 			if(computerChoice==="rock")
@@ -201,7 +220,11 @@ async function playRound(humanChoice,computerChoice)
 				computerScore++;
 				//if(lives>0)
 				comImg.src="./img/scissors.png";
-				comImg.setAttribute("class","comImg");
+				if(imgSwi==false)
+				{
+					comImg.setAttribute("class","comImg");
+					imgSwi=true;
+				}
 				lives--;
 				computer.textContent="You lose, Computer chose SCISSORS";
 				switch(lives)
@@ -247,12 +270,21 @@ async function playRound(humanChoice,computerChoice)
 				//draw
 				comImg.src="./img/paper.png";
 				computer.textContent="Its a draw, computer chose PAPER";
-				comImg.setAttribute("class","comImg");
+				if(imgSwi==false)
+				{
+					comImg.setAttribute("class","comImg");
+					imgSwi=true;
+				}
 			}
 			if(computerChoice==="rock")
 			{
-				comImg="./img/rock.png";
-				comImg.setAttribute("class","comImg");
+				comImg.src="./img/rock.png";
+				computer.textContent="You win, Computer chose ROCK";
+				if(imgSwi==false)
+				{
+					comImg.setAttribute("class","comImg");
+					imgSwi=true;
+				}
 				if(lives<5)
 				lives++;
 				switch(lives)
@@ -291,7 +323,11 @@ async function playRound(humanChoice,computerChoice)
 			{
 				computerScore++;
 				comImg.src="./img/scissors.png";
-				comImg.setAttribute("class","comImg");
+				if(imgSwi==false)
+				{
+					comImg.setAttribute("class","comImg");
+					imgSwi=true;
+				}
 				computer.textContent="You lose, computer chose SCISSORS ";
 				if(lives>0)
 				lives--;
