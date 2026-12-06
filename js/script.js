@@ -5,6 +5,7 @@ let rounds=0;
 let lives=5;
 let p=document.querySelectorAll(".lives");
 let h1=document.querySelector("h1");
+
 let getComputerChoice=()=>
 {
 	let choice=Math.random()*3;
@@ -34,7 +35,6 @@ let getHumanChoice=()=>
 
 async function playRound(humanChoice,computerChoice)
 {
-	console.log(lives);
 	switch (humanChoice)
 	{
 		case "rock" :
@@ -48,22 +48,36 @@ async function playRound(humanChoice,computerChoice)
 				lives--;
 				switch(lives)
 				{
-					case 5:
-						p[5].setAttribute("class","lost");
-					break;
 					case 4:
+					{
 						p[4].setAttribute("class","lost");
+					}
 					break;
 					case 3:
+					{
 						p[3].setAttribute("class","lost");
+						p[4].setAttribute("class","lost");
+					}
 					break;
 					case 2:
+					{
 						p[2].setAttribute("class","lost");
+						p[3].setAttribute("class","lost");
+					}	
 					break;
 					case 1:
+					{
 						p[1].setAttribute("class","lost");
+						p[2].setAttribute("class","lost");
+					}
 					break;
 					case 0:
+					{
+						p[0].setAttribute("class","lost");
+						p[1].setAttribute("class","lost");
+					}
+					break;
+					case -1:
 						h1.textContent="GAME OVER";
 					break;
 				}
@@ -81,26 +95,39 @@ async function playRound(humanChoice,computerChoice)
 
 				switch(lives)
 				{
-					case 5:
-						p[5].setAttribute("class","lives");
-					break;
 					case 4:
-						p[4].setAttribute("class","lives");
+					{
+						p[4].setAttribute("class","lives");	
+						p[3].setAttribute("class","lives");
+					}
 					break;
 					case 3:
+					{
 						p[3].setAttribute("class","lives");
+						p[2].setAttribute("class","lives");
+					}
 					break;
 					case 2:
+					{
 						p[2].setAttribute("class","lives");
+						p[1].setAttribute("class","lives");
+					}
 					break;
 					case 1:
+					{
 						p[1].setAttribute("class","lives");
+						p[0].setAttribute("class","lives");
+					}
 					break;
 					case 0:
+						p[0].setAttribute("class","lives");
+					break;
+					case -1:
 						h1.textContent="GAME OVER";
 					break;
+					}
 				}
-			}
+			
 		}
 		break;
 		case "scissors" :
@@ -114,22 +141,34 @@ async function playRound(humanChoice,computerChoice)
 				else{};
 				switch(lives)
 				{
-					case 5:
-						p[5].setAttribute("class","lives");	
-					break;
 					case 4:
-						p[4].setAttribute("class","lives");
+					{
+						p[4].setAttribute("class","lives");	
+						p[3].setAttribute("class","lives");
+					}
 					break;
 					case 3:
+					{
 						p[3].setAttribute("class","lives");
+						p[2].setAttribute("class","lives");
+					}
 					break;
 					case 2:
+					{
 						p[2].setAttribute("class","lives");
+						p[1].setAttribute("class","lives");
+					}
 					break;
 					case 1:
+					{
 						p[1].setAttribute("class","lives");
+						p[0].setAttribute("class","lives");
+					}
 					break;
 					case 0:
+						p[0].setAttribute("class","lives");
+					break;
+					case -1:
 						h1.textContent="GAME OVER";
 					break;
 				}
@@ -146,22 +185,33 @@ async function playRound(humanChoice,computerChoice)
 				lives--;
 				switch(lives)
 				{
-					case 5:
-						p[5].setAttribute("class","lost");	
-					break;
 					case 4:
+					{
 						p[4].setAttribute("class","lost");
+					}
 					break;
 					case 3:
+					{
 						p[3].setAttribute("class","lost");
+						p[2].setAttribute("class","lost");
+					}
 					break;
 					case 2:
+					{
 						p[2].setAttribute("class","lost");
+						p[1].setAttribute("class","lost");
+					}	
 					break;
 					case 1:
+					{
 						p[1].setAttribute("class","lost");
+						p[0].setAttribute("class","lost");
+					}
 					break;
 					case 0:
+						p[0].setAttribute("class","lost");
+					break;
+					case -1:
 						h1.textContent="GAME OVER";
 					break;
 				}
@@ -184,22 +234,32 @@ async function playRound(humanChoice,computerChoice)
 				{}
 				switch(lives)
 				{
-					case 5:
-						p[5].setAttribute("class","lives");	
-					break;
 					case 4:
-						p[4].setAttribute("class","lives");
+					{
+						p[4].setAttribute("class","lives");	
+						p[3].setAttribute("class","lives");							
+					}
 					break;
 					case 3:
+					{
 						p[3].setAttribute("class","lives");
+						p[2].setAttribute("class","lives");
+					}
 					break;
 					case 2:
+					{
 						p[2].setAttribute("class","lives");
+						p[1].setAttribute("class","lives");
+					}
 					break;
 					case 1:
 						p[1].setAttribute("class","lives");
+						p[0].setAttribute("class","lives");
 					break;
 					case 0:
+						p[0].setAttribute("class","lives");
+					break;
+					case -1:
 						h1.textContent="GAME OVER";
 					break;
 				}
@@ -211,28 +271,43 @@ async function playRound(humanChoice,computerChoice)
 				lives--;
 				switch(lives)
 				{
-					case 5:
-						p[5].setAttribute("class","lost");	
-					break;
-					case 4:
-						p[4].setAttribute("class","lost");
-					break;
-					case 3:
-						p[3].setAttribute("class","lost");
-					break;
-					case 2:
-						p[2].setAttribute("class","lost");
-					break;
-					case 1:
-						p[1].setAttribute("class","lost");
-					break;
-					case 0:
-						h1.textContent="GAME OVER";
-					break;
+				case 4:
+				{
+					p[4].setAttribute("class","lost");
+					
 				}
-				
+				break;
+				case 3:
+				{
+					p[3].setAttribute("class","lost");
+					p[4].setAttribute("class","lost");
+				}
+				break;
+				case 2:
+				{
+					p[4].setAttribute("class","lost");
+					p[3].setAttribute("class","lost");
+				}	
+				break;
+				case 1:
+				{
+					p[1].setAttribute("class","lost");
+					p[2].setAttribute("class","lost");
+				}
+				break;
+				case 0:
+				{
+					p[0].setAttribute("class","lost");
+					p[1].setAttribute("class","lost");
+				}
+				break;
+				case -1:
+					h1.textContent="GAME OVER";
+				break;
+				}
 			}
 		}
+		break;
 	}
 	let scores=[computerScore,humanScore];
 	return scores;
