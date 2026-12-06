@@ -84,6 +84,7 @@ h1 {
 .choices
 {
 	width:100%;
+	
 }
 .choices ul {
 	margin-top:20px;
@@ -112,18 +113,18 @@ h1 {
 	text-align:center;
 	
 }
-#li1:hover
+#ROCK:hover
 {
 	border-radius:10px;
 	border-bottom-right-radius:30px;
 	transition:0.5s;
 }
-#li2:hover
+#PAPER:hover
 {
 	border-radius:20px;
 	transition:0.5s
 }
-#li3:hover
+#SCISSORS:hover
 {
 	border-radius:10px;
 	border-bottom-left-radius:30px;
@@ -165,7 +166,7 @@ h1 {
 {
 	display:flex;
 	font-size:18px;
-	
+	justify-content:space-between;
 	width:60%;
 	margin-top:0;
 		
@@ -185,3 +186,30 @@ h1 {
 	padding:0;
 	margin:0;
 }
+.scores
+{
+	text-align:center;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	width:70%;
+}
+.comImg
+{
+	width:100px;
+	height:100px;
+	transition:0.5s;
+}
+.none
+{
+	display:none;
+	width:100px;
+	height:100px;
+}
+#compImg
+{
+	width:100px;
+	height:100px;
+	trasition:0.5s;
+}
+

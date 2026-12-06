@@ -7,6 +7,7 @@ let p=document.querySelectorAll(".lives");
 let h1=document.querySelector("h1");
 let scoresDiv=document.querySelector(".scores");
 let computer=document.querySelector(".com");
+let comImg=document.getElementById("computerImg");
 let getComputerChoice=()=>
 {
 	let choice=Math.random()*3;
@@ -48,7 +49,9 @@ async function playRound(humanChoice,computerChoice)
 				computerScore++;
 				//if(lives>0)
 				lives--;
-				computer.textContent="You lose, Computer chose paper "+lives.toString();
+				computer.textContent="You lose, Computer chose PAPER";
+				comImg.src="./img/paper.png";
+				comImg.setAttribute("class","comImg");
 				switch(lives)
 				{
 					case 4:
@@ -88,16 +91,21 @@ async function playRound(humanChoice,computerChoice)
 			if(computerChoice==="rock")
 			{
 				//alert("Its a draw, computer chose rock.")
-				computer.textContent="Its a draw Computer chose ROCK"
+				computer.textContent="Its a draw, Computer chose ROCK";
+				comImg.setAttribute("class","comImg");
+				comImg.src="./img/rock.png";
 			}
 			if(computerChoice==="scissors")
 			{
 			//	alert("You win, computer chose scissors")
-				
+				comImg.src="../img/scissors.png";
+				comImg.style="width:100px:height:100px;";
 				humanScore++;
 				if(lives<5)
 				lives++;
-				computer.textContent="You win Computer chose scissors "+lives.toString();
+				computer.textContent="You win, Computer chose SCISSORS ";
+				comImg.setAttribute("class","comImg");
+				comImg.src="./img/scissors.png";
 				switch(lives)
 				{
 					case 5:
@@ -141,10 +149,11 @@ async function playRound(humanChoice,computerChoice)
 			if(computerChoice==="paper")
 			{
 			//	alert("You win, computer chose paper");
-				
+				comImg.src="./img/paper.png";
+				comImg.setAttribute("class","comImg");
 				if(lives<5)
 				lives++;
-				computer.textContent="You win Computer chose paper"
+				computer.textContent="You win, Computer chose PAPER";
 				switch(lives)
 				{
 					case 5:
@@ -183,13 +192,18 @@ async function playRound(humanChoice,computerChoice)
 			if(computerChoice==="scissors")
 			{
 			//	alert("Its a draw, computer chose scissors.")
-				computer.textContent="Its a draw, Computer chose scissors";
+				comImg.src="./img/scissors.png";
+				comImg.setAttribute("class","comImg");
+				computer.textContent="Its a draw, Computer chose SCISSORS";
 			}
 			if(computerChoice==="rock")
 			{
 				computerScore++;
 				//if(lives>0)
+				comImg.src="./img/scissors.png";
+				comImg.setAttribute("class","comImg");
 				lives--;
+				computer.textContent="You lose, Computer chose SCISSORS";
 				switch(lives)
 				{
 					case 4:
@@ -206,13 +220,13 @@ async function playRound(humanChoice,computerChoice)
 					case 2:
 					{
 						p[2].setAttribute("class","lost");
-						p[1].setAttribute("class","lost");
+						p[3].setAttribute("class","lost");
 					}	
 					break;
 					case 1:
 					{
 						p[1].setAttribute("class","lost");
-						p[0].setAttribute("class","lost");
+						p[2].setAttribute("class","lost");
 					}
 					break;
 					case 0:
@@ -231,12 +245,15 @@ async function playRound(humanChoice,computerChoice)
 			if(computerChoice==="paper")
 			{
 				//draw
-				computer.textContent="Its a draw, computer chose paper"
+				comImg.src="./img/paper.png";
+				computer.textContent="Its a draw, computer chose PAPER";
+				comImg.setAttribute("class","comImg");
 			}
 			if(computerChoice==="rock")
 			{
-				computer.textContent="You win, Computer chose rock "+lives.toString();
-				if(lives>5)
+				comImg="./img/rock.png";
+				comImg.setAttribute("class","comImg");
+				if(lives<5)
 				lives++;
 				switch(lives)
 				{
@@ -273,42 +290,44 @@ async function playRound(humanChoice,computerChoice)
 			if(computerChoice==="scissors")
 			{
 				computerScore++;
-				computer.textContent="You lose, computer chose scissors "+lives.toString();
+				comImg.src="./img/scissors.png";
+				comImg.setAttribute("class","comImg");
+				computer.textContent="You lose, computer chose SCISSORS ";
 				if(lives>0)
 				lives--;
 				switch(lives)
 				{
-					case 5:
+					case 4:
 					{
 						p[4].setAttribute("class","lost");
 					
 					}
 					break;
-					case 4:
+					case 3:
 					{
 						p[3].setAttribute("class","lost");
 					//	p[4].setAttribute("class","lost");
 					}
 					break;
-					case 3:
+					case 2:
 					{
 						p[2].setAttribute("class","lost");
 						p[3].setAttribute("class","lost");
 					}	
 					break;
-					case 2:
+					case 1:
 					{
 						p[1].setAttribute("class","lost");
 						p[2].setAttribute("class","lost");
 					}
 					break;
-					case 1:
+					case 0:
 					{
 						p[0].setAttribute("class","lost");
 						p[1].setAttribute("class","lost");
 					}
 					break;
-					case 0:
+					case -1:
 						h1.textContent="GAME OVER";
 					break;
 				}
