@@ -44,7 +44,20 @@ h1 {
 	margin: 0;
 	
 }
-
+.lost
+{
+	transition:0.5s;
+	font-size:60px;
+	
+	font-family:"f2";
+}
+.lives
+{
+	transition:0.5s;
+	font-size:40px;
+	
+	
+}
 .header {
 	margin: 0;
 	border-bottom:4px solid black;

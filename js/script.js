@@ -34,6 +34,7 @@ let getHumanChoice=()=>
 
 async function playRound(humanChoice,computerChoice)
 {
+	console.log(lives);
 	switch (humanChoice)
 	{
 		case "rock" :
@@ -43,23 +44,24 @@ async function playRound(humanChoice,computerChoice)
 			{
 				//ert("You lose, computer chose paper");
 				computerScore++;
+				if(lives>0)
 				lives--;
 				switch(lives)
 				{
 					case 5:
-						p.textContent="!!!!!";	
+						p[5].setAttribute("class","lost");
 					break;
 					case 4:
-						p.textContent="!!!!";
+						p[4].setAttribute("class","lost");
 					break;
 					case 3:
-						p.textContent="!!!";
+						p[3].setAttribute("class","lost");
 					break;
 					case 2:
-						p.textContent="!!";
+						p[2].setAttribute("class","lost");
 					break;
 					case 1:
-						p.textContent="!";
+						p[1].setAttribute("class","lost");
 					break;
 					case 0:
 						h1.textContent="GAME OVER";
@@ -74,6 +76,30 @@ async function playRound(humanChoice,computerChoice)
 			{
 			//	alert("You win, computer chose scissors")
 				humanScore++;
+				if(lives<5)
+				lives++;
+
+				switch(lives)
+				{
+					case 5:
+						p[5].setAttribute("class","lives");
+					break;
+					case 4:
+						p[4].setAttribute("class","lives");
+					break;
+					case 3:
+						p[3].setAttribute("class","lives");
+					break;
+					case 2:
+						p[2].setAttribute("class","lives");
+					break;
+					case 1:
+						p[1].setAttribute("class","lives");
+					break;
+					case 0:
+						h1.textContent="GAME OVER";
+					break;
+				}
 			}
 		}
 		break;
@@ -83,6 +109,30 @@ async function playRound(humanChoice,computerChoice)
 			if(computerChoice==="paper")
 			{
 			//	alert("You win, computer chose paper");
+				if(lives<5)
+				lives++;
+				else{};
+				switch(lives)
+				{
+					case 5:
+						p[5].setAttribute("class","lives");	
+					break;
+					case 4:
+						p[4].setAttribute("class","lives");
+					break;
+					case 3:
+						p[3].setAttribute("class","lives");
+					break;
+					case 2:
+						p[2].setAttribute("class","lives");
+					break;
+					case 1:
+						p[1].setAttribute("class","lives");
+					break;
+					case 0:
+						h1.textContent="GAME OVER";
+					break;
+				}
 				humanScore++;
 			}
 			if(computerChoice==="scissors")
@@ -92,23 +142,24 @@ async function playRound(humanChoice,computerChoice)
 			if(computerChoice==="rock")
 			{
 				computerScore++;
+				if(lives>0)
 				lives--;
 				switch(lives)
 				{
 					case 5:
-						p.textContent="!!!!!";	
+						p[5].setAttribute("class","lost");	
 					break;
 					case 4:
-						p.textContent="!!!!";
+						p[4].setAttribute("class","lost");
 					break;
 					case 3:
-						p.textContent="!!!";
+						p[3].setAttribute("class","lost");
 					break;
 					case 2:
-						p.textContent="!!";
+						p[2].setAttribute("class","lost");
 					break;
 					case 1:
-						p.textContent="!";
+						p[1].setAttribute("class","lost");
 					break;
 					case 0:
 						h1.textContent="GAME OVER";
@@ -126,28 +177,54 @@ async function playRound(humanChoice,computerChoice)
 			}
 			if(computerChoice==="rock")
 			{
-				humanScore++;
+
+				if(lives<5)
+				lives++;
+				else
+				{}
+				switch(lives)
+				{
+					case 5:
+						p[5].setAttribute("class","lives");	
+					break;
+					case 4:
+						p[4].setAttribute("class","lives");
+					break;
+					case 3:
+						p[3].setAttribute("class","lives");
+					break;
+					case 2:
+						p[2].setAttribute("class","lives");
+					break;
+					case 1:
+						p[1].setAttribute("class","lives");
+					break;
+					case 0:
+						h1.textContent="GAME OVER";
+					break;
+				}
 			}
 			if(computerChoice==="scissors")
 			{
 				computerScore++;
+				if(lives>0)
 				lives--;
 				switch(lives)
 				{
 					case 5:
-						p.textContent="!!!!!";	
+						p[5].setAttribute("class","lost");	
 					break;
 					case 4:
-						p.textContent="!!!!";
+						p[4].setAttribute("class","lost");
 					break;
 					case 3:
-						p.textContent="!!!";
+						p[3].setAttribute("class","lost");
 					break;
 					case 2:
-						p.textContent="!!";
+						p[2].setAttribute("class","lost");
 					break;
 					case 1:
-						p.textContent="!";
+						p[1].setAttribute("class","lost");
 					break;
 					case 0:
 						h1.textContent="GAME OVER";
