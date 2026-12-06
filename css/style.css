@@ -1,4 +1,44 @@
 body {
     margin: none;
-    background-color: black;
+    background-color: rgb(255, 255, 255);
+    display: flex;
+    flex-direction: column;
+
+}
+
+@font-face {
+    font-family: 'f1';
+    src: url('fonts/Zaslia.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'f2';
+    src: url('fonts/Cintarini.ttf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'f3';
+    src: url('fonts/Talina_DEMO.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+h1 {
+    font-family: "f2";
+    text-align: center;
+    font-size: 60px;
+    text-decoration: underline;
+    text-decoration-color: orange;
+    border-left: 8px solid orange;
+    border-bottom: 1px solid orange;
+    width: 60%;
+    margin: auto;
+
 }
