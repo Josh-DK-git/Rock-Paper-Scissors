@@ -2,6 +2,9 @@
 let computerScore=0;
 let humanScore=0;
 let rounds=0;
+let lives=5;
+let p=document.querySelectorAll(".lives");
+let h1=document.querySelector("h1");
 let getComputerChoice=()=>
 {
 	let choice=Math.random()*3;
@@ -38,16 +41,38 @@ async function playRound(humanChoice,computerChoice)
 			//rounds++;
 			if(computerChoice==="paper")
 			{
-				alert("You lose, computer chose paper");
+				//ert("You lose, computer chose paper");
 				computerScore++;
+				lives--;
+				switch(lives)
+				{
+					case 5:
+						p.textContent="!!!!!";	
+					break;
+					case 4:
+						p.textContent="!!!!";
+					break;
+					case 3:
+						p.textContent="!!!";
+					break;
+					case 2:
+						p.textContent="!!";
+					break;
+					case 1:
+						p.textContent="!";
+					break;
+					case 0:
+						h1.textContent="GAME OVER";
+					break;
+				}
 			}
 			if(computerChoice==="rock")
 			{
-				alert("Its a draw, computer chose rock.")
+				//alert("Its a draw, computer chose rock.")
 			}
 			if(computerChoice==="scissors")
 			{
-				alert("You win, computer chose scissors")
+			//	alert("You win, computer chose scissors")
 				humanScore++;
 			}
 		}
@@ -57,17 +82,38 @@ async function playRound(humanChoice,computerChoice)
 			//rounds++;
 			if(computerChoice==="paper")
 			{
-				alert("You win, computer chose paper");
+			//	alert("You win, computer chose paper");
 				humanScore++;
 			}
 			if(computerChoice==="scissors")
 			{
-				alert("Its a draw, computer chose scissors.")
+			//	alert("Its a draw, computer chose scissors.")
 			}
 			if(computerChoice==="rock")
 			{
-				alert("You lose, computer chose rock")
 				computerScore++;
+				lives--;
+				switch(lives)
+				{
+					case 5:
+						p.textContent="!!!!!";	
+					break;
+					case 4:
+						p.textContent="!!!!";
+					break;
+					case 3:
+						p.textContent="!!!";
+					break;
+					case 2:
+						p.textContent="!!";
+					break;
+					case 1:
+						p.textContent="!";
+					break;
+					case 0:
+						h1.textContent="GAME OVER";
+					break;
+				}
 			}
 		}
 		break;	
@@ -76,17 +122,38 @@ async function playRound(humanChoice,computerChoice)
 			//rounds++;
 			if(computerChoice==="paper")
 			{
-				alert("Its a draw, computer chose paper");
+				//draw
 			}
 			if(computerChoice==="rock")
 			{
-				alert("You win, computer chose rock.")
 				humanScore++;
 			}
 			if(computerChoice==="scissors")
 			{
-				alert("You lose, computer chose scissors")
 				computerScore++;
+				lives--;
+				switch(lives)
+				{
+					case 5:
+						p.textContent="!!!!!";	
+					break;
+					case 4:
+						p.textContent="!!!!";
+					break;
+					case 3:
+						p.textContent="!!!";
+					break;
+					case 2:
+						p.textContent="!!";
+					break;
+					case 1:
+						p.textContent="!";
+					break;
+					case 0:
+						h1.textContent="GAME OVER";
+					break;
+				}
+				
 			}
 		}
 	}
@@ -115,5 +182,31 @@ async function playGame()
 	
 
 }
+
+let choice= document.querySelector(".choices");
+
+choice.addEventListener("click",(event)=>{
+	let computer=getComputerChoice();
+	switch(event.target.id)
+	{
+		case "ROCK" :
+		{
+			
+			playRound("rock",computer);
+		}
+		break;
+		case "PAPER" :
+		{
+			playRound("paper",computer);		
+		}
+		break;
+		case "SCISSORS" :
+		{
+			playRound("scissors",computer);
+		}
+		break;
+	}
+});
+
 //playGame();
 
