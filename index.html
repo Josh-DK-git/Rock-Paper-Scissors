@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock Paper Scissors</title>
     <script defer src="./js/script.js"></script>
     <link rel="stylesheet" href="./css/style.css">
@@ -13,13 +13,13 @@
 
     	<div class="header">
         	<h1>Rock Paper Scissors</h1>
-		<ul class="ulLives">
-			<li class="lives"  id="life1">!</li>
-			<li class="lives"  id="life2">!</li>
-			<li class="lives"  id="life3">!</li>
-			<li class="lives"  id="life4">!</li>
-			<li class="lives"  id="life5">!</li>
-		</ul>
+			<ul id="ul1" class="ulLives">
+				<li class="lives"  id="life1">!</li>
+				<li class="lives"  id="life2">!</li>
+				<li class="lives"  id="life3">!</li>
+				<li class="lives"  id="life4">!</li>
+				<li class="lives"  id="life5">!</li>
+			</ul>
    	</div>
     	<div class="rules">
         	<h2>The game is <em>extremely</em> simple and very <em>straight</em> forward!</h2>
@@ -35,7 +35,7 @@
 	<div class="remember">
 		<div>
 			<h4>Things to remember;</h4>
-    			<ul>
+    			<ul class="dots">
         			<li>Paper beats Rock</li>
         			<li>Rock beats Scissors</li>
         			<li>Scissors beats Paper</li>
@@ -44,13 +44,20 @@
 		<div class="scores">
 			<p class="com"></p>
 			<img class="none" id="computerImg"  src="">
+			<ul id="ul2" class="secondUl">
+							<li class="livesA"  id="life1">!</li>
+							<li class="livesA"  id="life2">!</li>
+							<li class="livesA"  id="life3">!</li>
+							<li class="livesA"  id="life4">!</li>
+							<li class="livesA"  id="life5">!</li>
+						</ul>
 		</div>
 	</div>
 	<div class="choices">
         <ul id="playChoice">
         	<li id="ROCK">ROCK</li>
        		<li id="PAPER">PAPER</li>
-            	<li id="SCISSORS">SCISSORS</li>
+            <li id="SCISSORS">SCISSORS</li>
         </ul>
 </body>
 

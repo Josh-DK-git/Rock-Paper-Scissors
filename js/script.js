@@ -3,7 +3,15 @@ let computerScore=0;
 let humanScore=0;
 let rounds=0;
 let lives=5;
-let p=document.querySelectorAll(".lives");
+let p;
+if(window.screen.width<=900)
+{
+	p=document.querySelectorAll(".livesA");
+}
+else
+{
+	p=document.querySelectorAll(".lives");
+}
 let h1=document.querySelector("h1");
 let scoresDiv=document.querySelector(".scores");
 let computer=document.querySelector(".com");
@@ -38,6 +46,31 @@ let getHumanChoice=()=>
 
 async function playRound(humanChoice,computerChoice)
 {
+	console.log(window.screen.width);
+	if(lives==-1 && window.screen.width<=900)
+	{
+		console.log("Game over");
+		let divs=document.querySelectorAll("div");
+		for(let elements of divs)
+		{
+			elements.remove();
+		}
+		let body=document.querySelector("body")
+		let reset=document.createElement("button");
+		reset.textContent="Start Again?";
+		reset.setAttribute("class","buttonCls")
+		reset.addEventListener("click",()=>{
+			window.location.reload();
+		})
+		body.setAttribute("class","gameOver");
+		let game=document.createElement("h1");
+		game.textContent="GAME OVER!";
+		game.setAttribute("style","font-size:50px;");
+		body.appendChild(game);
+		body.appendChild(reset);
+		
+	}
+	console.log("lives : "+lives);
 	switch (humanChoice)
 	{
 		case "rock" :
